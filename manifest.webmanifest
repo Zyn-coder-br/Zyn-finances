@@ -1,0 +1,11 @@
+{
+  "name": "Zyn Finance",
+  "short_name": "Zyn Finance",
+  "description": "Controle local de empréstimos, pagamentos e juros.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3fa",
+  "theme_color": "#24113d",
+  "icons": []
+}

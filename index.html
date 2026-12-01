@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#24113d"><meta name="description" content="Zyn Finance — controle local de empréstimos, pagamentos e juros.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>Zyn Finance</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">ZF</div><div><strong>Zyn Finance</strong><small>Controle financeiro pessoal</small></div></div>
+      <button class="icon-btn" id="backupBtn" title="Backup e restauração" aria-label="Backup e restauração">⇧</button>
+    </header>
+    <main id="appMain">
+      <section class="view active" id="view-dashboard">
+        <div class="welcome"><div><span class="eyebrow">VISÃO GERAL</span><h1>Seu dinheiro,<br><em>sob controle.</em></h1></div><div class="date-pill" id="todayLabel"></div></div>
+        <div class="summary-grid">
+          <article class="summary-card primary"><span>Total a receber</span><strong id="totalReceivable">R$ 0,00</strong><small>Principal em aberto</small></article>
+          <article class="summary-card"><span>Juros recebidos</span><strong id="totalInterest">R$ 0,00</strong><small>Valores registrados</small></article>
+          <article class="summary-card"><span>Em atraso</span><strong id="overdueTotal">R$ 0,00</strong><small id="overdueCount">0 empréstimos</small></article>
+          <article class="summary-card"><span>Pessoas cadastradas</span><strong id="peopleCount">0</strong><small>Na sua carteira</small></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Próximos vencimentos</h2></div><button class="text-btn" data-nav="loans">Ver todos</button></div>
+        <div id="upcomingList" class="stack-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">MOVIMENTAÇÕES</span><h2>Atividade recente</h2></div></div>
+        <div id="recentList" class="stack-list"></div>
+      </section>
+      <section class="view" id="view-people">
+        <div class="page-heading"><div><span class="eyebrow">SUA CARTEIRA</span><h1>Pessoas</h1><p>Cadastre e mantenha os dados de quem toma dinheiro emprestado.</p></div><button class="primary-btn" id="addPersonBtn">＋ Nova pessoa</button></div>
+        <label class="search"><span>⌕</span><input id="peopleSearch" placeholder="Buscar por nome ou telefone"></label>
+        <div id="peopleList" class="stack-list"></div>
+      </section>
+      <section class="view" id="view-loans">
+        <div class="page-heading"><div><span class="eyebrow">CONTROLE DE DÍVIDAS</span><h1>Empréstimos</h1><p>Acompanhe valores, prazos, pagamentos e juros.</p></div><button class="primary-btn" id="addLoanBtn">＋ Novo</button></div>
+        <div class="filter-row"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="open">Em aberto</button><button class="filter" data-filter="overdue">Atrasados</button><button class="filter" data-filter="paid">Quitados</button></div>
+        <div id="loansList" class="stack-list"></div>
+      </section>
+      <section class="view" id="view-history">
+        <div class="page-heading"><div><span class="eyebrow">REGISTROS</span><h1>Histórico</h1><p>Pagamentos e juros recebidos, organizados por data.</p></div></div>
+        <div id="historyList" class="stack-list"></div>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><span class="eyebrow">PREFERÊNCIAS</span><h1>Ajustes</h1><p>Seus dados ficam neste dispositivo.</p></div></div>
+        <div class="settings-card"><div class="settings-icon">▣</div><div><strong>Armazenamento local</strong><p>Os registros são salvos no navegador usando IndexedDB. Não existe sincronização entre aparelhos nesta versão.</p></div></div>
+        <button class="outline-btn full" id="exportBtn">Exportar backup (.json)</button>
+        <button class="outline-btn full" id="importBtn">Restaurar backup</button><input type="file" id="importFile" accept="application/json" hidden>
+        <button class="danger-btn full" id="clearDataBtn">Apagar todos os dados</button>
+        <p class="fine-print">Zyn Finance · versão local 1.0.0</p>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-nav="dashboard"><span>⌂</span>Início</button>
+      <button class="nav-item" data-nav="people"><span>♙</span>Pessoas</button>
+      <button class="nav-item" data-nav="loans"><span>▤</span>Dívidas</button>
+      <button class="nav-item" data-nav="history"><span>↺</span>Histórico</button>
+      <button class="nav-item" data-nav="settings"><span>⚙</span>Ajustes</button>
+    </nav>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">CADASTRO</span><h2 id="modalTitle">Novo registro</h2></div><button class="icon-btn" id="closeModal" aria-label="Fechar">×</button></div><div id="modalBody"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" defer></script>
+  <script>if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body></html>
